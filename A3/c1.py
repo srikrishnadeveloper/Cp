@@ -8,7 +8,7 @@ graph= [
     [15, 35, INF, 30],
     [20, 25, 30, INF]
 ]
-n=len(graph)
+n=len(graph)[]
 visited = [False]*n
 best= INF
 

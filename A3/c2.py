@@ -3,20 +3,16 @@ class Item:
         self.p = p
         self.w = w
         self.r = p/w
-
 items = [
     Item(60,10),
     Item(100,20),
     Item(120,30)
 ]
-
 W = 50
 n = len(items)
 
 items.sort(key=lambda x: x.r, reverse=True)
-
 best = 0
-
 def bound(i, weight, profit):
     if weight >= W:
         return 0

@@ -26,7 +26,7 @@ n=fact_rec(6)
 
 def binary_search(arr,key):
     left=0
-    right=len(arr)-1
+    right=len(arr)- 
     while(left<right):
         mid=(left+right)//2
         if(arr[mid]==key):
@@ -36,26 +36,51 @@ def binary_search(arr,key):
         else:
             left=mid+1
     return -1
-def binary_search_rec(arr,key,left,right):
-    if(left>right):
-        return -1
-    mid=(left+right)//2
+# def binary_search_rec(arr,key,left,right):
+#     if(left>right):
+#         return -1
+#     mid=(left+right)//2
+#     if(arr[mid]==key):
+#         return mid
+#     elif(arr[mid]>key):
+#         return binary_search_rec(arr,key,left,mid-1)
+#     else:
+#         return binary_search_rec(arr,key,mid+1,right)
+
+def binary_serach(arr,key,left,right): #123456
+    right = len(arr)-1
+    left = arr[0]
+    mid = (left+right)//2
     if(arr[mid]==key):
         return mid
-    elif(arr[mid]>key):
-        return binary_search_rec(arr,key,left,mid-1)
+    elif (arr[mid]>key):
+        return binary_serach(arr.key,left,mid-1)
     else:
-        return binary_search_rec(arr,key,mid+1,right)
+        return binary_serach(arr,key,right,mid+1)
 
-def insertion_sort(arr):
-    for i in range(1,len(arr)):
-        key=arr[i]
-        j=i-1
-        
-        while j>=0 and arr[j]>key:
-            arr[j+1]=arr[j]
+
+def insertion sort(arr):
+    for i in range(i,len(arr)):
+        key  = arr[i]
+        j = i-1
+        while j>=0 and j>=i:
+            arr[j+1] = arr[j]                            # 1 7 3 4 5 6 7
             j-=1
-        arr[j+1]=key
+        arr[j+1] = key
+
+            
+        
+
+
+# def insertion_sort(arr):
+#     for i in range(1,len(arr)):
+#         key=arr[i]
+#         j=i-1
+        
+#         while j>=0 and arr[j]>key:
+#             arr[j+1]=arr[j]
+#             j-=1
+#         arr[j+1]=key
 
 def insertion_sort_rec(arr,n):
     if n<=1:
