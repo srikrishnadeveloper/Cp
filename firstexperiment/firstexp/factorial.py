@@ -7,7 +7,7 @@
 # print(i)
 #recuruse
 n=6
-i =1
+i=1
 def factorial(n):
     if n<0:
         return 
