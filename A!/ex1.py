@@ -54,9 +54,9 @@ def binary_serach(arr,key,left,right): #123456
     if(arr[mid]==key):
         return mid
     elif (arr[mid]>key):
-        return binary_serach(arr.key,left,mid-1)
+        return binary_serach(arr,key,left,mid-1)
     else:
-        return binary_serach(arr,key,right,mid+1)
+        return binary_serach(arr,key,mid+1,right)
 
 
 def insertion sort(arr):

@@ -6,6 +6,8 @@ def subset(arr,index,curr):
     curr.append(arr[index])
     subset(arr,index+1,curr)
     curr.pop()
+
+    
 print("Subset")
 arr=["A","B","C"]
 subset(arr,0,[])

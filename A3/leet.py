@@ -7,7 +7,7 @@ class Solution:
         def dfs(i):
             if i == len(jobs):
                 self.ans = min(self.ans, max(workers))
-                return
+                return  
 
             seen = set()
             for w in range(k):
