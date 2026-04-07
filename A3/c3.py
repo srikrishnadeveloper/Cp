@@ -8,7 +8,8 @@ interviews = [
     Interview(2, 40, 5),
     Interview(3, 50, 6),
     Interview(1, 20, 3),
-    Interview(4, 70, 7)
+    Interview(4, 70, 7)  
+    
 ]
 interview = sort(key=lambda x:x=ratio,reverse=True)
 n = len(interview)

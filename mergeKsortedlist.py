@@ -2,7 +2,7 @@ def merge_two(a,b):
     i = j =0
     merged = []
 
-    while i <len(a) and j< len(b):
+    while i<len(a) and j<len(b):
         if a[i] < b[j]:
             merged.append(a[i])
             i+=1

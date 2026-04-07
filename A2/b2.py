@@ -1,7 +1,7 @@
 def safe(row,col):
     for c in range(col):
         if board[row][c]=='Q':
-            return False
+            return False 
     
     r,c=row,col
     while r>=0 and c >=0:
