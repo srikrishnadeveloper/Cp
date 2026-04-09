@@ -8,7 +8,7 @@ def primMst(graph,n):
         u=-1
         for i in range(n):
             if not inTree[i] and (u==-1 or minEdgeWeight[i]<minEdgeWeight[u]):
-                u=i
+                u=i 
         inTree[u]=True
         for v in range(n):
             if graph[u][v]!=0 and not inTree[v]:

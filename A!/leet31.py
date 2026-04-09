@@ -16,11 +16,7 @@ def permutation(arr):
             max=arr[i]
     arr[idx],arr[idx2]=arr[idx2],arr[idx]
     arr[idx+1:]=arr[idx+1:][::-1]
-    
-    
 
-    
-    
 arr=[3,2,4]
 
 permutation(arr)

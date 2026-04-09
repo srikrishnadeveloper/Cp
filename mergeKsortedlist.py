@@ -1,7 +1,6 @@
 def merge_two(a,b):
     i = j =0
     merged = []
-
     while i<len(a) and j<len(b):
         if a[i] < b[j]:
             merged.append(a[i])
@@ -9,24 +8,18 @@ def merge_two(a,b):
         else:
             merged.append(b[j])
             j+=1
-        
     merged += a[i:]
     merged += b[j:] # improtant :
-
     return merged
-
 def mergeKsortedlist(list):
     if not list:
         return []
-    
     while len(list)>1: #comparing with the len of list is greather than the 1
         l1 = list.pop()
         l2 = list.pop()
         list.append(merge_two(l1,l2))
 
     return list[0]
-
-
 list  = [[1,2,3],[2,3,4],[5,7,8]]
 result = mergeKsortedlist(list)
 print("final answer",result)
