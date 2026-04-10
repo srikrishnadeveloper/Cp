@@ -7,7 +7,7 @@ best_path = []
 def lower_bound(graph, visited):
     n = len(graph)
     lb = 0
-
+    
     for i in range(n):
         if not visited[i]:
             # take minimum outgoing edge

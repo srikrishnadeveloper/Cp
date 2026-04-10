@@ -16,11 +16,16 @@ def primMst(graph,n):
                     minEdgeWeight[v] = graph[u][v]
                     parent[v]=u
     return parent
-graph = []
-n=int(input("Enter Number of vertices"))
-print("Enter Adjaency Matrix")
-for _ in range(n):
-    graph.append(list(map(int, input().split())))
+
+graph = [
+    [0, 2, 0, 6, 0],
+    [2, 0, 3, 8, 5],
+    [0, 3, 0, 0, 7],
+    [6, 8, 0, 0, 9],
+    [0, 5, 7, 9, 0]
+]
+n = 5
+
 print("\nEdges in Mst:")
 parent = primMst(graph,n)
 for i in range(1,n):

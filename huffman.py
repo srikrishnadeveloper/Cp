@@ -1,33 +1,33 @@
-# import heapq
-# class Node:
-#     def__init__(self,char,freq):
-#         self.char=char
-#         self.freq=freq
-#         self.right=self.left=0
-#     def__lt__(self,other):
-#         return self.freq<others.freq
-# def huffman(chars,freq):
-#     heap=[]
-#     for i in range(n){
-#     heapq.heappush(heap,Node(char[i],freq[i]))
-#     }
-#     while len(heapq)>1:
-#         l=heapqpop()
-#         r=heapqpop()
-#         new = Node(None,r.freq+l.freq)
-#         new.left =l
-#         new.right =l
-#         heapq.heappush(heap,new)
-#     return heap[0]
+import heapq
+class Node:
+    def__init__(self,char,freq):
+        self.char=char
+        self.freq=freq
+        self.right=self.left=0
+    def__lt__(self,other):
+        return self.freq<others.freq
+def huffman(chars,freq):
+    heap=[]
+    for i in range(n){
+    heapq.heappush(heap,Node(char[i],freq[i]))
+    }
+    while len(heapq)>1:
+        l=heapqpop()
+        r=heapqpop()
+        new = Node(None,r.freq+l.freq)
+        new.left =l
+        new.right =l
+        heapq.heappush(heap,new)
+    return heap[0]
 
-# def printCode(root,code="") 
-#     if root:
-#         if root.val:
-#             printCode(root.val,code="")
-#     printCode(root.left,code+"1")
-#     printCode(root.right,code+"0")
+def printCode(root,code="") 
+    if root:
+        if root.val:
+            printCode(root.val,code="")
+    printCode(root.left,code+"1")
+    printCode(root.right,code+"0")
 
-# print()
+print()
 
 
 
