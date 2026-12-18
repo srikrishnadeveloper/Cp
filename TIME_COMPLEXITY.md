@@ -2,6 +2,8 @@
 
 > Organized by syllabus categories. Mug this up in 5 mins before exam.
 
+**Canonical implementation note:** the tested implementations in `algorithms/` sometimes use a different method from the syllabus example. In particular, canonical knapsack is dynamic programming `O(nW)` rather than branch-and-bound, canonical Dijkstra/Prim are dense `O(V²)` versions, and canonical LIS uses patience sorting `O(n log n)`. Use [`docs/ALGORITHM_INDEX.md`](docs/ALGORITHM_INDEX.md) as the authoritative implementation-specific complexity matrix.
+
 ---
 
 ## 1. Iterative & Recursive Algorithms
