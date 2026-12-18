@@ -5,7 +5,7 @@ A competitive-programming and design-analysis-of-algorithms study archive, now w
 The repository intentionally contains two different kinds of material:
 
 1. **Canonical implementations** in `algorithms/` — pure, documented, tested Python functions.
-2. **Historical learning artifacts** in loose legacy scripts, `A!/`, `A2/` … `A5/`, and `study/` — original coursework drafts, experiments, PDFs, images, and notes preserved for provenance.
+2. **Historical learning artifacts** in `A!/`, `A2/` … `A5/`, `study/`, and remaining loose legacy scripts — original coursework drafts, experiments, PDFs, images, and notes preserved for provenance. A few root scripts are now small compatibility examples that delegate to the canonical layer; their earlier draft forms remain in git history.
 
 Use the canonical layer for correctness. Do not treat every historical draft as finished or correct.
 
@@ -56,7 +56,7 @@ scripts/verify_repo.py  one-command verification harness
 TIME_COMPLEXITY.md      exam complexity cheat sheet
 A!/ A2/ ... A5/         original assignment workspaces and documents
 study/                  original experiment/study files
-*.py at repository root legacy loose drafts preserved for context
+*.py at repository root mixed legacy drafts plus canonical compatibility examples
 ```
 
 ## Verification model

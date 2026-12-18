@@ -37,4 +37,4 @@ Implemented here does **not** mean every historical draft has been repaired or e
 
 ## Legacy artifact policy
 
-The original coursework folders and loose scripts are preserved as learning evidence. They may contain incomplete, interactive, duplicate, or incorrect experiments. The verification harness reports their compile boundary separately instead of hiding it. Canonical correctness claims apply only to the functions listed above.
+The original coursework folders and remaining loose scripts are preserved as learning evidence; earlier versions of root scripts additionally remain available in git history. Legacy files may contain incomplete, interactive, duplicate, or incorrect experiments. A few root scripts are now explicit compatibility examples that delegate to canonical implementations. The verification harness reports the legacy compile boundary separately instead of hiding it. Canonical correctness claims apply only to the functions listed above.
