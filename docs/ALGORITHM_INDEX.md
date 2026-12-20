@@ -15,20 +15,20 @@ Complexities below describe the implementations actually present in this reposit
 | `subsets(items)` | backtracking | Returns all subsets without mutating input | O(n 2ⁿ) including output | O(n) recursion | exact ordering fixture, count/uniqueness, input-copy test |
 | `permutations(items)` | backtracking | Returns all permutations without mutating input | O(n n!) including output | O(n) recursion | count/content/permutation validity tests |
 | `solve_n_queens(n)` | backtracking | Returns all row-indexed queen placements | exponential in search/output | O(n) recursion | known counts for n=1–4 + conflict validation for n=5 |
-| `min_cost_path(grid)` | dynamic programming | Minimum top-left to bottom-right cost moving right/down | O(mn) | O(n) | fixture, single-row/column, invalid-shape tests |
+| `min_cost_path(grid)` | dynamic programming | Minimum top-left to bottom-right cost moving right/down | O(mn) | O(n) | fixture, single-row/column, invalid-shape, and NaN-cost validation |
 | `longest_increasing_subsequence_length(values)` | dynamic programming | Strict LIS length | O(n log n) | O(n) | fixtures + brute-force subset oracle on small generated arrays |
 | `longest_palindromic_subsequence_length(text)` | dynamic programming | LPS length | O(n²) | O(n²) | fixtures + brute-force subsequence oracle on small generated strings |
-| `knapsack_01(weights, values, capacity)` | dynamic programming | Returns `(best_value, selected_indices)` | O(nW), pseudo-polynomial | O(nW) reconstruction table | fixture/reconstruction + exhaustive subset oracle |
+| `knapsack_01(weights, values, capacity)` | dynamic programming | Returns `(best_value, selected_indices)` | O(nW), pseudo-polynomial | O(nW) reconstruction table | fixture/reconstruction + exhaustive subset oracle + NaN-value validation |
 | `course_order(num_courses, prerequisites)` | graph / topological sort | Returns a valid order or `None` for a cycle | O(V + E) | O(V + E) | fixture positions, cycle tests, generated DAG validation |
 | `can_finish_courses(num_courses, prerequisites)` | graph / topological sort | Boolean feasibility wrapper | O(V + E) | O(V + E) | cyclic and acyclic fixtures |
 | `dijkstra_naive(graph, source)` | graph shortest path | Dense adjacency-matrix shortest distances; zero means no edge | O(V²) | O(V) | fixture, disconnected-node, negative-weight validation |
 | `prim_mst(graph)` | greedy MST | Dense Prim MST for connected symmetric matrix | O(V²) | O(V) | known MST weight + agreement with Kruskal on generated graphs |
-| `kruskal_mst(num_vertices, edges)` | greedy MST | Minimum spanning forest/tree using union-find | O(E log E) | O(V) | known MST weight + agreement with Prim on generated graphs |
-| `edmonds_karp(capacity, source, sink)` | network flow | Maximum flow for directed non-negative capacity map | O(V E²) | O(V + E) | CLRS-style 23-flow network, conservation/min-cut invariants, simple/zero-flow, validation |
+| `kruskal_mst(num_vertices, edges)` | greedy MST | Minimum spanning forest/tree using union-find | O(E log E) | O(V) | known MST weight + agreement with Prim on generated graphs + NaN-weight validation |
+| `edmonds_karp(capacity, source, sink)` | network flow | Maximum flow for directed non-negative capacity map | O(V E²) | O(V + E) | CLRS-style 23-flow network, conservation/min-cut invariants, simple/zero-flow, negative/NaN capacity validation |
 | `bipartite_matching(graph)` | matching | Maximum left-to-right matching | O(V E) | O(V + E) | fixture validity + exhaustive recursive oracle on generated instances |
-| `stable_matching(men_preferences, women_preferences)` | matching / iterative improvement | Man-optimal Gale-Shapley matching | O(n²) | O(n²) ranking table | fixture + generated blocking-pair stability checks |
+| `stable_matching(men_preferences, women_preferences)` | matching / iterative improvement | Man-optimal Gale-Shapley matching | O(n²) | O(n²) ranking table | fixture + generated blocking-pair stability checks + exact-permutation validation |
 | `tsp_branch_and_bound(graph, start=0)` | branch and bound | Exact small-graph `(cost, cyclic_path)` | O(n!) worst | O(n) recursion | repeat-call purity + brute-force permutation oracle |
-| `huffman_codes(frequencies)` | greedy compression | Prefix-free Huffman codes | O(n log n) | O(n) | empty/single/two-symbol edge cases, known weighted length, prefix-free property |
+| `huffman_codes(frequencies)` | greedy compression | Prefix-free Huffman codes | O(n log n) | O(n) | empty/single/two-symbol edge cases, known weighted length, prefix-free property, negative/NaN frequency validation |
 | `weighted_code_length(frequencies, codes)` | compression analysis | Sum of frequency × code length | O(n) | O(1) extra | used to verify known Huffman optimum of 224 |
 
 ## Deliberate scope boundary

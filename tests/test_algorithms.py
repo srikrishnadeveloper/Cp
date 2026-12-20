@@ -169,6 +169,14 @@ class DynamicProgrammingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             min_cost_path([[1], [1, 2]])
 
+    def test_min_cost_path_rejects_nan_costs(self):
+        with self.assertRaises(ValueError):
+            min_cost_path([[1, float("nan")], [2, 3]])
+
+    def test_knapsack_rejects_nan_values(self):
+        with self.assertRaises(ValueError):
+            knapsack_01([1], [float("nan")], 1)
+
     def test_lis_fixtures(self):
         self.assertEqual(longest_increasing_subsequence_length([10, 9, 2, 5, 3, 7, 101, 18]), 4)
         self.assertEqual(longest_increasing_subsequence_length([]), 0)
@@ -344,6 +352,14 @@ class GraphTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             edmonds_karp({"s": {"t": -1}, "t": {}}, "s", "t")
 
+    def test_edmonds_karp_rejects_nan_capacity(self):
+        with self.assertRaises(ValueError):
+            edmonds_karp({"s": {"t": float("nan")}, "t": {}}, "s", "t")
+
+    def test_kruskal_rejects_nan_edge_weight(self):
+        with self.assertRaises(ValueError):
+            kruskal_mst(3, [(0, 1, float("nan")), (1, 2, 1)])
+
     def test_edmonds_karp_conservation_and_min_cut_invariants(self):
         capacity = {
             "s": {"v1": 16, "v2": 13},
@@ -432,6 +448,14 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(set(result), set(men))
         self.assertEqual(set(result.values()), set(women))
 
+    def test_stable_matching_rejects_duplicate_or_incomplete_preferences(self):
+        with self.assertRaises(ValueError):
+            stable_matching({"m1": ["w1", "w1"]}, {"w1": ["m1"]})
+        with self.assertRaises(ValueError):
+            stable_matching({"m1": ["w1"]}, {"w1": ["m1", "m1"]})
+        with self.assertRaises(ValueError):
+            stable_matching({"m1": ["w1"]}, {"w1": []})
+
     def test_stable_matching_generated_instances_are_stable(self):
         rng = random.Random(47)
         for case in range(15):
@@ -514,6 +538,15 @@ class GreedyTests(unittest.TestCase):
     def test_huffman_negative_frequency_rejected(self):
         with self.assertRaises(ValueError):
             huffman_codes({"a": -1, "b": 2})
+
+    def test_huffman_and_weighted_length_reject_nan_frequency(self):
+        with self.assertRaises(ValueError):
+            huffman_codes({"a": float("nan"), "b": 2})
+        with self.assertRaises(ValueError):
+            weighted_code_length(
+                {"a": float("nan"), "b": 2},
+                {"a": "0", "b": "1"},
+            )
 
 
 if __name__ == "__main__":

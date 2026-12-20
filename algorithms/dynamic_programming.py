@@ -7,6 +7,8 @@ from bisect import bisect_left
 from collections import deque
 from typing import Iterable, Sequence
 
+from ._validation import reject_nan
+
 Number = int | float
 
 
@@ -20,6 +22,10 @@ def min_cost_path(grid: Sequence[Sequence[Number]]) -> Number:
     width = len(grid[0])
     if any(len(row) != width for row in grid):
         raise ValueError("grid rows must all have the same length")
+
+    for row in grid:
+        for cost in row:
+            reject_nan(cost, "grid cost")
 
     dp = list(grid[0])
     for col in range(1, width):
@@ -82,6 +88,8 @@ def knapsack_01(
         raise ValueError("capacity must be a non-negative integer")
     if any(w < 0 or int(w) != w for w in weights):
         raise ValueError("weights must be non-negative integers")
+    for value in values:
+        reject_nan(value, "knapsack value")
 
     capacity = int(capacity)
     n = len(weights)

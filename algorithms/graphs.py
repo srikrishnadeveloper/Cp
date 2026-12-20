@@ -6,6 +6,8 @@ import math
 from collections import deque
 from typing import Hashable, Iterable, Mapping, Sequence
 
+from ._validation import reject_nan
+
 Number = int | float
 Matrix = Sequence[Sequence[Number]]
 
@@ -110,11 +112,12 @@ def kruskal_mst(
     if num_vertices < 0:
         raise ValueError("num_vertices must be non-negative")
     edge_list = list(edges)
-    for u, v, _ in edge_list:
+    for u, v, weight in edge_list:
         if not (0 <= u < num_vertices) or not (0 <= v < num_vertices):
             raise ValueError("edge endpoint out of range")
         if u == v:
             raise ValueError("self-loops are not useful in an MST")
+        reject_nan(weight, "edge weight")
     edge_list.sort(key=lambda edge: (edge[2], edge[0], edge[1]))
 
     parent = list(range(num_vertices))
@@ -166,6 +169,7 @@ def _edmonds_karp_impl(
         for v, cap in row.items():
             if cap < 0:
                 raise ValueError("capacities must be non-negative")
+            reject_nan(cap, "capacity")
             residual.setdefault(v, {})
             original.setdefault(v, {})
             residual[u][v] = residual[u].get(v, 0) + cap
@@ -258,16 +262,28 @@ def stable_matching(
     women = list(women_preferences)
     if len(men) != len(women) or not men:
         raise ValueError("men and women sides must be equally sized and non-empty")
-    if set(men) != set().union(*(set(women_preferences[w]) for w in women)):
-        raise ValueError("women preferences must rank exactly the men")
-    if set(women) != set().union(*(set(men_preferences[m]) for m in men)):
-        raise ValueError("men preferences must rank exactly the women")
-    for person in men:
-        if len(set(men_preferences[person])) != len(women):
-            raise ValueError("each man must rank every woman exactly once")
-    for person in women:
-        if len(set(women_preferences[person])) != len(men):
-            raise ValueError("each woman must rank every man exactly once")
+
+    def validate_exact_preferences(
+        owners: list[Hashable],
+        opposite: list[Hashable],
+        preferences: Mapping[Hashable, Sequence[Hashable]],
+        owner_label: str,
+        opposite_label: str,
+    ) -> None:
+        expected = set(opposite)
+        for person in owners:
+            ranked = list(preferences[person])
+            if (
+                len(ranked) != len(opposite)
+                or set(ranked) != expected
+                or len(set(ranked)) != len(ranked)
+            ):
+                raise ValueError(
+                    f"each {owner_label} must rank every {opposite_label} exactly once"
+                )
+
+    validate_exact_preferences(men, women, men_preferences, "man", "woman")
+    validate_exact_preferences(women, men, women_preferences, "woman", "man")
 
     rank = {
         woman: {man: index for index, man in enumerate(women_preferences[woman])}

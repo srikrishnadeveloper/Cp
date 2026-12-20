@@ -6,6 +6,8 @@ import heapq
 from dataclasses import dataclass
 from typing import Hashable, Mapping
 
+from ._validation import reject_nan
+
 Number = int | float
 
 
@@ -31,6 +33,8 @@ def huffman_codes(frequencies: Mapping[Hashable, Number]) -> dict[Hashable, str]
         return {}
     if any(weight < 0 for weight in frequencies.values()):
         raise ValueError("frequencies must be non-negative")
+    for weight in frequencies.values():
+        reject_nan(weight, "frequency")
 
     heap: list[tuple[Number, int, _HuffmanNode]] = []
     counter = 0
@@ -69,4 +73,6 @@ def weighted_code_length(
     """Return sum(symbol frequency × code length), useful for optimality tests."""
     if set(frequencies) != set(codes):
         raise ValueError("frequencies and codes must cover the same symbols")
+    for weight in frequencies.values():
+        reject_nan(weight, "frequency")
     return sum(frequencies[symbol] * len(codes[symbol]) for symbol in frequencies)
