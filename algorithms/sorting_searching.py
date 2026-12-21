@@ -9,6 +9,8 @@ from __future__ import annotations
 import math
 from typing import Iterable, Sequence, TypeVar
 
+from ._validation import require_integer
+
 T = TypeVar("T")
 Number = int | float
 Point = tuple[Number, Number]
@@ -114,6 +116,7 @@ def kth_largest(values: Iterable[T], k: int) -> T:
     Space: O(n) per partitioning copy in this educational implementation.
     """
     arr = list(values)
+    k = require_integer(k, "k")
     if not 1 <= k <= len(arr):
         raise ValueError("k must satisfy 1 <= k <= len(values)")
     target = len(arr) - k

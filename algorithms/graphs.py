@@ -6,7 +6,7 @@ import math
 from collections import deque
 from typing import Hashable, Iterable, Mapping, Sequence
 
-from ._validation import reject_nan
+from ._validation import reject_nan, require_integer
 
 Number = int | float
 Matrix = Sequence[Sequence[Number]]
@@ -32,6 +32,7 @@ def dijkstra_naive(graph: Matrix, source: int) -> list[float]:
     implementation. Time: O(V^2). Space: O(V).
     """
     n = _validate_square_matrix(graph)
+    source = require_integer(source, "source")
     if not 0 <= source < n:
         raise ValueError("source out of range")
     for u in range(n):
@@ -109,10 +110,13 @@ def kruskal_mst(
     returns a forest rather than pretending a spanning tree exists.
     Time: O(E log E). Space: O(V).
     """
+    num_vertices = require_integer(num_vertices, "num_vertices")
     if num_vertices < 0:
         raise ValueError("num_vertices must be non-negative")
     edge_list = list(edges)
     for u, v, weight in edge_list:
+        u = require_integer(u, "edge endpoint")
+        v = require_integer(v, "edge endpoint")
         if not (0 <= u < num_vertices) or not (0 <= v < num_vertices):
             raise ValueError("edge endpoint out of range")
         if u == v:
@@ -170,6 +174,8 @@ def _edmonds_karp_impl(
             if cap < 0:
                 raise ValueError("capacities must be non-negative")
             reject_nan(cap, "capacity")
+            if isinstance(cap, float) and math.isinf(cap):
+                raise ValueError("capacities must be finite")
             residual.setdefault(v, {})
             original.setdefault(v, {})
             residual[u][v] = residual[u].get(v, 0) + cap
@@ -326,6 +332,7 @@ def tsp_branch_and_bound(graph: Matrix, start: int = 0) -> tuple[Number, list[in
     recursion plus output.
     """
     n = _validate_square_matrix(graph)
+    start = require_integer(start, "start")
     if not 0 <= start < n:
         raise ValueError("start out of range")
     for row in graph:

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Iterable, TypeVar
 
+from ._validation import require_integer
+
 T = TypeVar("T")
 
 
@@ -62,6 +64,7 @@ def solve_n_queens(n: int) -> list[list[int]]:
     Each solution uses ``solution[row] = column``. Time is exponential in the
     output/search tree; recursion space is O(n).
     """
+    n = require_integer(n, "n")
     if n <= 0:
         raise ValueError("n must be positive")
 

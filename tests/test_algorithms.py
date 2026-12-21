@@ -99,6 +99,8 @@ class SortingSearchingTests(unittest.TestCase):
             kth_largest([1, 2], 0)
         with self.assertRaises(ValueError):
             kth_largest([1, 2], 3)
+        with self.assertRaises(ValueError):
+            kth_largest([1, 2, 3], 1.5)
 
     def test_closest_pair_fixture(self):
         distance, a, b = closest_pair([(0, 0), (10, 10), (2, 1), (30, 1)])
@@ -153,6 +155,10 @@ class BacktrackingTests(unittest.TestCase):
         values = [1, 2, 3, 4]
         for result in permutations(values):
             self.assertEqual(sorted(result), values)
+
+    def test_nqueens_rejects_non_integer_n(self):
+        with self.assertRaises(ValueError):
+            solve_n_queens(4.0)
 
     def test_nqueens_known_counts(self):
         self.assertEqual(len(solve_n_queens(1)), 1)
@@ -262,6 +268,12 @@ class DynamicProgrammingTests(unittest.TestCase):
         for course, prerequisite in [(1, 0), (2, 0), (3, 1), (3, 2)]:
             self.assertLess(position[prerequisite], position[course])
 
+    def test_course_order_rejects_non_integer_counts_and_ids(self):
+        with self.assertRaises(ValueError):
+            course_order(2.5, [])
+        with self.assertRaises(ValueError):
+            course_order(2, [(1.5, 0)])
+
     def test_course_order_cycle_and_can_finish(self):
         self.assertIsNone(course_order(2, [(0, 1), (1, 0)]))
         self.assertFalse(can_finish_courses(2, [(0, 1), (1, 0)]))
@@ -367,9 +379,19 @@ class GraphTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             edmonds_karp({"s": {"t": float("nan")}, "t": {}}, "s", "t")
 
+    def test_edmonds_karp_rejects_infinite_capacity(self):
+        with self.assertRaises(ValueError):
+            edmonds_karp({"s": {"t": float("inf")}, "t": {}}, "s", "t")
+
     def test_kruskal_rejects_nan_edge_weight(self):
         with self.assertRaises(ValueError):
             kruskal_mst(3, [(0, 1, float("nan")), (1, 2, 1)])
+
+    def test_kruskal_rejects_non_integer_vertices_and_endpoints(self):
+        with self.assertRaises(ValueError):
+            kruskal_mst(2.5, [])
+        with self.assertRaises(ValueError):
+            kruskal_mst(3, [(0.5, 1, 1)])
 
     def test_edmonds_karp_conservation_and_min_cut_invariants(self):
         capacity = {
@@ -497,6 +519,12 @@ class GraphTests(unittest.TestCase):
                         man_prefers and woman_prefers,
                         f"blocking pair in generated case {case}: {man}/{woman}",
                     )
+
+    def test_dijkstra_and_tsp_reject_non_integer_node_indices(self):
+        with self.assertRaises(ValueError):
+            dijkstra_naive([[0]], 0.5)
+        with self.assertRaises(ValueError):
+            tsp_branch_and_bound([[0]], 0.5)
 
     def test_tsp_fixture_and_repeated_call_purity(self):
         inf = math.inf

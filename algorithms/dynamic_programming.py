@@ -7,7 +7,7 @@ from bisect import bisect_left
 from collections import deque
 from typing import Iterable, Sequence
 
-from ._validation import reject_nan
+from ._validation import reject_nan, require_integer
 
 Number = int | float
 
@@ -120,11 +120,14 @@ def course_order(
     Each pair ``(course, prerequisite)`` means *prerequisite* must be taken
     before *course*. Time: O(V + E). Space: O(V + E).
     """
+    num_courses = require_integer(num_courses, "num_courses")
     if num_courses < 0:
         raise ValueError("num_courses must be non-negative")
     graph: list[list[int]] = [[] for _ in range(num_courses)]
     indegree = [0] * num_courses
     for course, prerequisite in prerequisites:
+        course = require_integer(course, "course id")
+        prerequisite = require_integer(prerequisite, "prerequisite id")
         if not (0 <= course < num_courses) or not (0 <= prerequisite < num_courses):
             raise ValueError("course ids must be in range")
         graph[prerequisite].append(course)
