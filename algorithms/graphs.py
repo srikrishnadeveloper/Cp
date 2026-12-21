@@ -232,6 +232,10 @@ def bipartite_matching(
     Uses Kuhn's augmenting-path algorithm. Time: O(V E). Space: O(V + E).
     """
     adjacency = {u: list(vs) for u, vs in graph.items()}
+    left_vertices = set(adjacency)
+    right_vertices = {right for neighbors in adjacency.values() for right in neighbors}
+    if left_vertices & right_vertices:
+        raise ValueError("left and right vertex identities must be disjoint")
     match_right: dict[Hashable, Hashable] = {}
 
     def augment(left: Hashable, seen: set[Hashable]) -> bool:
@@ -262,6 +266,8 @@ def stable_matching(
     women = list(women_preferences)
     if len(men) != len(women) or not men:
         raise ValueError("men and women sides must be equally sized and non-empty")
+    if set(men) & set(women):
+        raise ValueError("men and women identities must be disjoint")
 
     def validate_exact_preferences(
         owners: list[Hashable],

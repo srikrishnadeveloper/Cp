@@ -11,7 +11,7 @@ Complexities below describe the implementations actually present in this reposit
 | `binary_search(sorted_values, target)` | searching | Returns a matching index or `-1`; duplicates may return any match | O(log n) | O(1) | every-position, absent, and duplicate tests |
 | `counting_inversions(values)` | divide and conquer | Counts `i < j` where `values[i] > values[j]` | O(n log n) | O(n) | known fixtures + naive O(n²) oracle on generated cases |
 | `kth_largest(values, k)` | selection / divide and conquer | Returns 1-based kth largest | average O(n), worst O(n²) | O(n) input copy + recursion | fixtures + sorted-order oracle + invalid `k` checks |
-| `closest_pair(points)` | computational geometry / divide and conquer | Returns `(distance, point_a, point_b)` | O(n log n) | O(n) | fixture + brute-force pair oracle on generated point sets |
+| `closest_pair(points)` | computational geometry / divide and conquer | Returns `(distance, point_a, point_b)` for finite two-dimensional points | O(n log n) | O(n) | fixture + brute-force pair oracle on generated point sets + malformed/non-finite validation |
 | `subsets(items)` | backtracking | Returns all subsets without mutating input | O(n 2ⁿ) including output | O(n) recursion | exact ordering fixture, count/uniqueness, input-copy test |
 | `permutations(items)` | backtracking | Returns all permutations without mutating input | O(n n!) including output | O(n) recursion | count/content/permutation validity tests |
 | `solve_n_queens(n)` | backtracking | Returns all row-indexed queen placements | exponential in search/output | O(n) recursion | known counts for n=1–4 + conflict validation for n=5 |
@@ -25,8 +25,8 @@ Complexities below describe the implementations actually present in this reposit
 | `prim_mst(graph)` | greedy MST | Dense Prim MST for connected symmetric matrix | O(V²) | O(V) | known MST weight + agreement with Kruskal on generated graphs |
 | `kruskal_mst(num_vertices, edges)` | greedy MST | Minimum spanning forest/tree using union-find | O(E log E) | O(V) | known MST weight + agreement with Prim on generated graphs + NaN-weight validation |
 | `edmonds_karp(capacity, source, sink)` | network flow | Maximum flow for directed non-negative capacity map | O(V E²) | O(V + E) | CLRS-style 23-flow network, conservation/min-cut invariants, simple/zero-flow, negative/NaN capacity validation |
-| `bipartite_matching(graph)` | matching | Maximum left-to-right matching | O(V E) | O(V + E) | fixture validity + exhaustive recursive oracle on generated instances |
-| `stable_matching(men_preferences, women_preferences)` | matching / iterative improvement | Man-optimal Gale-Shapley matching | O(n²) | O(n²) ranking table | fixture + generated blocking-pair stability checks + exact-permutation validation |
+| `bipartite_matching(graph)` | matching | Maximum left-to-right matching with disjoint vertex identities | O(V E) | O(V + E) | fixture validity + exhaustive recursive oracle on generated instances + side-collision validation |
+| `stable_matching(men_preferences, women_preferences)` | matching / iterative improvement | Man-optimal Gale-Shapley matching with disjoint side identities | O(n²) | O(n²) ranking table | fixture + generated blocking-pair stability checks + exact-permutation/side-collision validation |
 | `tsp_branch_and_bound(graph, start=0)` | branch and bound | Exact small-graph `(cost, cyclic_path)` | O(n!) worst | O(n) recursion | repeat-call purity + brute-force permutation oracle |
 | `huffman_codes(frequencies)` | greedy compression | Prefix-free Huffman codes | O(n log n) | O(n) | empty/single/two-symbol edge cases, known weighted length, prefix-free property, negative/NaN frequency validation |
 | `weighted_code_length(frequencies, codes)` | compression analysis | Sum of frequency × code length | O(n) | O(1) extra | used to verify known Huffman optimum of 224 |

@@ -149,7 +149,18 @@ def closest_pair(points: Iterable[Point]) -> tuple[float, Point, Point]:
     Uses the standard divide-and-conquer strip scan.
     Time: O(n log n). Space: O(n).
     """
-    raw = [tuple(map(float, point)) for point in points]
+    raw: list[Point] = []
+    for point in points:
+        coordinates = tuple(point)
+        if len(coordinates) != 2:
+            raise ValueError("closest_pair requires two-dimensional points")
+        try:
+            finite = all(math.isfinite(coordinate) for coordinate in coordinates)
+        except TypeError:
+            finite = False
+        if not finite:
+            raise ValueError("closest_pair coordinates must be finite numbers")
+        raw.append((coordinates[0], coordinates[1]))
     if len(raw) < 2:
         raise ValueError("closest_pair requires at least two points")
 

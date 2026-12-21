@@ -118,6 +118,17 @@ class SortingSearchingTests(unittest.TestCase):
             self.assertAlmostEqual(distance, brute)
             self.assertAlmostEqual(math.dist(a, b), brute)
 
+    def test_closest_pair_rejects_malformed_or_nonfinite_points(self):
+        malformed = [
+            [(0, 0, 0), (1, 1, 1)],
+            [(0,), (1,)],
+            [(0, 0), (float("nan"), 1)],
+            [(0, 0), (float("inf"), 1)],
+        ]
+        for points in malformed:
+            with self.subTest(points=points), self.assertRaises(ValueError):
+                closest_pair(points)
+
 
 class BacktrackingTests(unittest.TestCase):
     def test_subsets_fixture_order_and_input_copy(self):
@@ -411,6 +422,10 @@ class GraphTests(unittest.TestCase):
         for left, right in matching.items():
             self.assertIn(right, {"u1": ["v1", "v2"], "u2": ["v1"], "u3": ["v2"]}[left])
 
+    def test_bipartite_matching_rejects_left_right_identity_collision(self):
+        with self.assertRaises(ValueError):
+            bipartite_matching({"a": ["b"], "b": ["a"]})
+
     def test_bipartite_matching_matches_bruteforce_oracle(self):
         rng = random.Random(43)
         for _ in range(15):
@@ -447,6 +462,10 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(len(result), 3)
         self.assertEqual(set(result), set(men))
         self.assertEqual(set(result.values()), set(women))
+
+    def test_stable_matching_rejects_side_identity_collision(self):
+        with self.assertRaises(ValueError):
+            stable_matching({"x": ["x"]}, {"x": ["x"]})
 
     def test_stable_matching_rejects_duplicate_or_incomplete_preferences(self):
         with self.assertRaises(ValueError):
